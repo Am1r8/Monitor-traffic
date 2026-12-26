@@ -1,31 +1,38 @@
+# Monitor traffic
 
-# Monitor Traffic
+A dashboard that shows who is on your website while they're on it: the pages they open, their country and city, their browser and their system. From April 2022, with Python, Flask, SQLite and Pusher.
 
-This app or dashboard will track the amount of visits to your website, it tracks where they click and where they come from.
+It follows Pusher's tutorial [Build a realtime traffic monitor using Python](https://pusher.com/tutorials/web-traffic-monitor-python), and most of the code comes from [its example](https://github.com/neoighodaro/python-pusher-traffic-monitor). The dashboard uses the SB Admin template.
 
-The backend is with python, SQLite and with help of pusher API.
-The front end is made with Flask and with help of SB admin template for the dashboard.
+## Run it
 
-If you want to add this project you can make it password protected with help of firebase.
- ## How Do I make this work?!
+You need Python 3 and a [Pusher Channels](https://pusher.com/) account.
 
-You need python and you need to run this command:
-
+```
+git clone https://github.com/Am1r8/Monitor-traffic
+cd Monitor-traffic
 pip install -r requirements.txt
-
-After this everything important will be installed for you, then you need to run:
-
 python dbsetup.py
+```
 
-With this you will make your database!
+Put your Pusher keys in two places:
 
-You need to sign up for a free account of pusher with the link below and copy/paste your APP KEYS.
+- `app.py`, near the top: app id, key, secret and cluster
+- `static/js/app.js`, first lines: key and cluster only, never the secret
 
-https://pusher.com/
+Then, in the same folder:
 
-After all of this you are ready to design your front end and password protect the dashboard page.
+```
+flask run
+```
 
-**WHEN YOU WANT TO ENTER DASHBOARD YOU NEED TO WRITE "FLASK RUN" AND ENTER http://127.0.0.1:5000/dashboard IN YOUR BROWSER.**
-## Created by who???!
+Open http://127.0.0.1:5000 as a visitor and http://127.0.0.1:5000/dashboard to watch.
 
-Created By AlPHA With ❤️
+## Use it on your own computer only
+
+- The dashboard has no password. Anyone who knows the address can read it.
+- It sends every visitor's IP address to [iplocate.io](https://www.iplocate.io/) to find the country and city, and it stores that address. If you use it with real visitors, tell them.
+
+In December 2026 the pages were tested with newer versions of Flask and Pusher and without a Pusher account. The live updates weren't tested.
+
+Amir Soleimanian
